@@ -1,0 +1,34 @@
+{
+  "name": "solidarios-do-amor-backend",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "migrate": "node scripts/migrate.js",
+    "seed:base": "node scripts/seed-base.js",
+    "seed:demo": "node scripts/seed-demo.js",
+    "test": "node --test tests/*.test.js",
+    "privacy:check": "node scripts/privacy-cleanup.js",
+    "privacy:purge": "node scripts/privacy-cleanup.js --execute"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "sequelize": "^6.37.5",
+    "pg": "^8.13.1"
+  },
+  "overrides": {
+    "uuid": "11.1.1"
+  }
+}

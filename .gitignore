@@ -1,0 +1,34 @@
+# Segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependências e builds
+node_modules/
+dist/
+build/
+coverage/
+
+# Uploads (versionar apenas a pasta)
+uploads/*
+!uploads/.gitkeep
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs e dumps de banco
+*.log
+*dump*.sql
+*backup*.sql
+*.sqlite
+
+# Dados locais do Docker
+mysql-data/
+.docker-data/
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
