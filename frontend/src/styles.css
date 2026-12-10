@@ -112,13 +112,13 @@ img {
 }
 .brand-words strong {
   font:
-    700 24px/1.08 Georgia,
+    700 30px/1.08 Georgia,
     serif;
   letter-spacing: -0.05em;
 }
 .brand-words span {
   font:
-    400 17px/1.2 Georgia,
+    400 20px/1.2 Georgia,
     serif;
   letter-spacing: 0.01em;
   margin-top: 2px;
@@ -1154,7 +1154,7 @@ h2 em {
 }
 .stories-page h1 em,
 .about-page h1 em {
-  color: #b57c2f;
+  color: #087F78;
   font-weight: 400;
 }
 .stories-intro {
@@ -1704,13 +1704,13 @@ h2 em {
 }
 .involvement-copy h2 em,
 .final-cta h2 em {
-  color: #edba72;
+  color: #54C9BD;
 }
 .involvement-copy p {
   color: #e0e7e8;
 }
 .involvement-copy .section-kicker {
-  color: #f4ce94;
+  color: #54C9BD;
 }
 .circle-art.outer {
   border-color: #aab7b881;
@@ -1752,10 +1752,10 @@ h2 em {
   background: #ead8bf;
 }
 .final-cta .section-kicker {
-  color: #9e622f;
+  color: #087F78;
 }
 .final-cta h2 em {
-  color: #ad633a;
+  color: #07534F;
 }
 .footer {
   background: #202e38;
@@ -1791,7 +1791,7 @@ h2 em {
   margin: 14px 0 8px;
 }
 .footer-spotlight h2 em {
-  color: #f5c383;
+  color: #54C9BD;
 }
 .footer-spotlight p {
   color: #d6dee0;
@@ -1829,7 +1829,7 @@ h2 em {
 }
 .back-link,
 .info-home-link {
-  color: #aa6836;
+  color: #07534F;
 }
 .info-card {
   background: #fffdf9;
@@ -1997,10 +1997,10 @@ h2 em {
     height: 26px;
   }
   .site-header .brand-words strong {
-    font-size: 18px;
+    font-size: 35px;
   }
   .site-header .brand-words span {
-    font-size: 13px;
+    font-size: 18px;
   }
   .site-header .brand {
     gap: 7px;
@@ -2058,15 +2058,17 @@ h2 em {
 }
 
 /* Atualização do site: projetos institucionais, galeria e rifa informativa */
+
 .brand-official-logo {
-  width: 46px;
-  height: 46px;
-  object-fit: cover;
-  border-radius: 50%;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  border-radius: 0;
   flex: 0 0 auto;
-  background: #eee4d7;
-  border: 1px solid #e7d7c6;
+  background: transparent;
+  border: none;
 }
+
 .footer .brand-official-logo {
   border-color: #8c8c84;
 }
@@ -2250,7 +2252,7 @@ h2 em {
 }
 .project-detail-card .project-quote {
   font-weight: 750;
-  color: #b17a43;
+  color: #087F78;
 }
 .about-values {
   padding: 60px 0 25px;
@@ -2363,7 +2365,7 @@ h2 em {
   border-radius: 10px;
 }
 .ong-facts-grid svg {
-  color: #b17a43;
+  color: #087F78;
 }
 .ong-facts-grid span {
   color: #727d80;
@@ -2414,18 +2416,18 @@ h2 em {
 .raffle-ticket-graphic {
   min-height: 250px;
   border-radius: 20px;
-  background: #f4e8d8;
-  border: 2px dashed #c79d6b;
+  background: #54c9bda9;
+  border: 2px dashed #07534F;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 20px;
-  color: #b47b43;
+  color: #07534f;
   transform: rotate(5deg);
 }
 .raffle-ticket-graphic span {
-  color: #956336;
+  color: #07534F;
   font-weight: 800;
   font-size: 11px;
   letter-spacing: 0.14em;
@@ -2436,8 +2438,8 @@ h2 em {
   gap: 11px;
   margin-top: 18px;
   padding: 15px 18px;
-  background: #f5e4ca;
-  color: #91612c;
+  background: #54c9bd91;
+  color: #07534F;
   border-radius: 8px;
   font-size: 13px;
   font-weight: 800;
@@ -2454,7 +2456,7 @@ h2 em {
   padding: 28px;
 }
 .raffle-infos svg {
-  color: #b27e4b;
+  color: #07534F;
 }
 .raffle-infos h2 {
   font:
@@ -2467,16 +2469,16 @@ h2 em {
   line-height: 1.75;
 }
 .raffle-notice {
-  background: #faead7;
-  border-left: 4px solid #ce9752;
+  background: rgba(84, 201, 189, 0.774);
+  border-left: 4px solid #03413d;
   padding: 19px 21px;
   margin-bottom: 26px;
-  color: #665b4b;
+  color: #07534F;
   font-size: 13px;
   line-height: 1.7;
 }
 .raffle-notice a {
-  color: #865528;
+  color: #013b38;
   text-decoration: underline;
   display: inline-flex;
   align-items: center;
@@ -2741,7 +2743,7 @@ h2 em {
   background: #fff;
 }
 .auth-card input:focus {
-  outline: 3px solid #f5c66b;
+  outline: 3px solid #54c9bd9d;
   outline-offset: 1px;
 }
 .auth-card button {
@@ -2805,7 +2807,7 @@ h2 em {
 .auth-forgot {
   display: inline-block;
   margin-top: 1rem;
-  color: #7a491e;
+  color: #087F78;
   text-decoration: underline;
   font-weight: 600;
 }
@@ -3236,7 +3238,7 @@ h2 em {
 }
 .nav-item.nav-active,
 .nav-item:hover {
-  color: #7f4519;
+  color: #bc7624;
 }
 .info-card p {
   color: #47564c;
@@ -3455,4 +3457,134 @@ img {
   .crm-delivery-line > .crm-field:first-child {
     grid-column: 1/-1;
   }
+}
+
+/* =========================================
+   NOVA IDENTIDADE VISUAL — SOLIDÁRIOS DO AMOR
+   Inspirada nas cores do logo oficial
+========================================= */
+
+:root {
+  --verde-principal: #087F78;
+  --verde-escuro: #07534F;
+  --verde-agua: #54C9BD;
+  --verde-claro: #E5F4F0;
+  --verde-borda: #A9DCD5;
+}
+
+/* BOTÕES PRINCIPAIS */
+.button-primary,
+.donate-emphasis {
+  background: var(--verde-principal);
+  color: #FFFFFF;
+  border: 1px solid var(--verde-principal);
+  box-shadow: 0 5px 14px #087f7825;
+}
+
+.button-primary:hover,
+.donate-emphasis:hover {
+  background: var(--verde-escuro);
+  color: #FFFFFF;
+}
+
+/* BOTÕES DO BANNER */
+.hero .hero-donate-cta {
+  background: var(--verde-principal);
+  color: #FFFFFF;
+  border-color: var(--verde-principal);
+}
+
+.hero .hero-donate-cta:hover {
+  background: var(--verde-escuro);
+  color: #FFFFFF;
+}
+
+.hero .hero-partner-cta {
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+  border-color: var(--verde-borda);
+}
+
+.hero .hero-partner-cta:hover {
+  background: #CDEBE5;
+  color: var(--verde-escuro);
+}
+
+.hero .hero-volunteer-cta {
+  background: var(--verde-escuro);
+  color: #FFFFFF;
+  border-color: var(--verde-escuro);
+}
+
+.hero .hero-volunteer-cta:hover {
+  background: var(--verde-principal);
+  color: #FFFFFF;
+}
+
+/* TEXTOS E DESTAQUES */
+.nav-item:hover,
+.nav-active {
+  color: var(--verde-principal);
+}
+
+.nav-active::after {
+  background: var(--verde-principal);
+}
+
+h1 em,
+h2 em {
+  color: var(--verde-principal);
+}
+
+.hero h1 em {
+  color: var(--verde-agua);
+}
+
+.eyebrow,
+.section-kicker {
+  color: var(--verde-principal);
+}
+
+.hero .eyebrow {
+  color: #B5EEE5;
+}
+
+.text-link,
+.inline-arrow {
+  color: var(--verde-escuro);
+}
+
+.hero .text-link {
+  color: #FFFFFF;
+}
+
+.hero .text-link:hover {
+  color: var(--verde-agua);
+  border-bottom-color: var(--verde-agua);
+}
+
+/* ÍCONES E DETALHES */
+.hero-value-inner span svg,
+.hero-value-inner a,
+.hero-value-inner a:hover {
+  color: var(--verde-principal);
+}
+
+.hero-caption svg {
+  color: var(--verde-agua);
+}
+
+.hero .little-sun {
+  background: var(--verde-agua);
+}
+
+.sticker-heart {
+  background: var(--verde-claro);
+  color: var(--verde-principal);
+}
+
+/* FOCO ACESSÍVEL */
+button:focus-visible,
+a:focus-visible {
+  outline-color: var(--verde-agua);
 }
