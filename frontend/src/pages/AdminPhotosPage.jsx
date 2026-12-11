@@ -9,6 +9,7 @@ const categories = [
   ...projetos.map((p) => ({ id: p.id, name: p.nome })),
   { id: "equipe", name: "Equipe e ações" },
 ];
+
 const blank = () => ({
   id: null,
   project: "equipe",
@@ -16,7 +17,6 @@ const blank = () => ({
   alt: "",
   imageData: "",
   approved: false,
-  authorization_reference: "",
 });
 
 export default function AdminPhotosPage() {
@@ -31,6 +31,7 @@ export default function AdminPhotosPage() {
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+
   const reload = async () => {
     const data = await api(`/admin/photos?page=${page}`);
     setPhotos(data.photos);
@@ -38,22 +39,29 @@ export default function AdminPhotosPage() {
     setTotal(data.total || 0);
     window.dispatchEvent(new Event(GALLERY_EVENT));
   };
+
   useEffect(() => {
     let live = true;
     setLoading(true);
     setError("");
+
     const load = async () => {
       try {
         const result = await api("/auth/me");
+
         if (!live) return;
+
         if (result.user.mustChangePassword) {
           navigate("/admin", { replace: true });
           return;
         }
-        // A sessão foi validada. Erros ao buscar fotos não devem levar ao login.
+
         setSession(result);
+
         if (!["admin", "gestor", "editor"].includes(result.user.role)) return;
+
         const data = await api(`/admin/photos?page=${page}`);
+
         if (live) {
           setPhotos(data.photos);
           setPages(data.pages || 1);
@@ -61,13 +69,19 @@ export default function AdminPhotosPage() {
         }
       } catch (err) {
         if (!live) return;
-        if (err.status === 401) navigate("/admin/login", { replace: true });
-        else setError(err.message || "Não foi possível carregar as fotos.");
+
+        if (err.status === 401) {
+          navigate("/admin/login", { replace: true });
+        } else {
+          setError(err.message || "Não foi possível carregar as fotos.");
+        }
       } finally {
         if (live) setLoading(false);
       }
     };
+
     load();
+
     return () => {
       live = false;
     };
@@ -75,17 +89,18 @@ export default function AdminPhotosPage() {
 
   const upload = async (id, file) => {
     if (!file) return;
+
     try {
       setError("");
       const imageData = await compressPhoto(file);
-      if (id == null)
+
+      if (id == null) {
         setDraft((old) => ({
           ...old,
           imageData,
           approved: false,
-          authorization_reference: "",
         }));
-      else
+      } else {
         setPhotos((old) =>
           old.map((f) =>
             f.id === id
@@ -93,26 +108,31 @@ export default function AdminPhotosPage() {
                   ...f,
                   imageData,
                   approved: false,
-                  authorization_reference: "",
                 }
               : f,
           ),
         );
+      }
     } catch (err) {
       setError(err.message);
     }
   };
+
   const modify = (id, key, value) => {
-    if (id == null) setDraft((old) => ({ ...old, [key]: value }));
-    else
+    if (id == null) {
+      setDraft((old) => ({ ...old, [key]: value }));
+    } else {
       setPhotos((old) =>
         old.map((f) => (f.id === id ? { ...f, [key]: value } : f)),
       );
+    }
   };
+
   const save = async (photo) => {
     setBusy(true);
     setError("");
     setMessage("");
+
     try {
       const payload = {
         project: photo.project,
@@ -120,9 +140,9 @@ export default function AdminPhotosPage() {
         alt: photo.alt,
         approved:
           ["admin", "gestor"].includes(session.user.role) && photo.approved,
-        authorization_reference: photo.authorization_reference || "",
         ...(photo.imageData ? { imageData: photo.imageData } : {}),
       };
+
       await api(
         photo.id ? `/admin/photos/${photo.id}` : "/admin/photos",
         {
@@ -131,12 +151,14 @@ export default function AdminPhotosPage() {
         },
         session.csrfToken,
       );
+
       setDraft(blank());
       await reload();
+
       setMessage(
         photo.approved
-          ? "Foto salva e publicada após a confirmação da equipe."
-          : "Foto salva como privada. Ainda não aparece no site.",
+          ? "Foto publicada no site."
+          : "Foto salva como privada. Marque “Publicar no site” para liberá-la.",
       );
     } catch (err) {
       setError(err.message);
@@ -144,18 +166,23 @@ export default function AdminPhotosPage() {
       setBusy(false);
     }
   };
+
   const remove = async (photo) => {
-    if (!window.confirm(`Remover definitivamente a foto "${photo.title}"?`))
+    if (!window.confirm(`Remover definitivamente a foto "${photo.title}"?`)) {
       return;
+    }
+
     setBusy(true);
     setError("");
     setMessage("");
+
     try {
       await api(
         `/admin/photos/${photo.id}`,
         { method: "DELETE", body: "{}" },
         session.csrfToken,
       );
+
       await reload();
       setMessage("Foto excluída.");
     } catch (err) {
@@ -177,6 +204,7 @@ export default function AdminPhotosPage() {
           <span>Selecione uma fotografia</span>
         )}
       </div>
+
       <div className="editor-fields">
         <label>
           Imagem (WebP, JPG ou PNG)
@@ -186,6 +214,7 @@ export default function AdminPhotosPage() {
             onChange={(e) => upload(photo.id, e.target.files?.[0])}
           />
         </label>
+
         <label>
           Título
           <input
@@ -194,6 +223,7 @@ export default function AdminPhotosPage() {
             onChange={(e) => modify(photo.id, "title", e.target.value)}
           />
         </label>
+
         <label>
           Descrição acessível
           <input
@@ -202,6 +232,7 @@ export default function AdminPhotosPage() {
             onChange={(e) => modify(photo.id, "alt", e.target.value)}
           />
         </label>
+
         <label>
           Projeto
           <select
@@ -215,17 +246,7 @@ export default function AdminPhotosPage() {
             ))}
           </select>
         </label>
-        <label>
-          Referência de autorização (protocolo/documento interno)
-          <input
-            maxLength={250}
-            value={photo.authorization_reference || ""}
-            onChange={(e) =>
-              modify(photo.id, "authorization_reference", e.target.value)
-            }
-            placeholder="Ex.: autorização arquivada sob código interno"
-          />
-        </label>
+
         <label className="editor-consent">
           <input
             type="checkbox"
@@ -233,9 +254,10 @@ export default function AdminPhotosPage() {
             disabled={!["admin", "gestor"].includes(session.user.role)}
             onChange={(e) => modify(photo.id, "approved", e.target.checked)}
           />
-          Publicar: a ONG confirmou autorização de uso de imagem (aprovação
-          exclusiva de administrador ou gestor).
+          Publicar no site (confirme que a ONG tem autorização de uso de imagem
+          quando houver pessoas identificáveis).
         </label>
+
         <div className="editor-row-actions">
           <button
             type="button"
@@ -245,6 +267,7 @@ export default function AdminPhotosPage() {
           >
             <Save size={16} /> {busy ? "Salvando..." : "Salvar foto"}
           </button>
+
           {photo.id && (
             <button
               type="button"
@@ -260,12 +283,14 @@ export default function AdminPhotosPage() {
     </article>
   );
 
-  if (loading)
+  if (loading) {
     return (
       <main id="conteudo" className="info-main">
         <div className="page-container">Verificando acesso...</div>
       </main>
     );
+  }
+
   if (!session || !["admin", "gestor", "editor"].includes(session.user.role)) {
     return (
       <main id="conteudo" className="info-main">
@@ -273,9 +298,11 @@ export default function AdminPhotosPage() {
           <Link to="/admin" className="back-link">
             <ArrowLeft size={18} /> Voltar ao painel
           </Link>
+
           <h1>
             Gerenciar <em>fotos.</em>
           </h1>
+
           <p role="alert" className="editor-error">
             {error || "Seu perfil não tem permissão para gerenciar fotos."}
           </p>
@@ -283,44 +310,56 @@ export default function AdminPhotosPage() {
       </main>
     );
   }
+
   return (
     <main id="conteudo" className="info-main">
       <div className="page-container admin-photos-page">
         <Link to="/admin" className="back-link">
           <ArrowLeft size={18} /> Voltar ao painel
         </Link>
+
         <span className="section-kicker">ÁREA PROTEGIDA DA ONG</span>
+
         <h1>
           Gerenciar <em>fotos.</em>
         </h1>
+
         <p className="stories-intro">
-          As alterações são registradas no PostgreSQL e os arquivos são
-          armazenados no Supabase Storage. Fotos sem aprovação ficam privadas.
+          Selecione a foto, informe o título, a descrição e o projeto.
+          Marque a opção de publicação para exibi-la no site.
         </p>
+
         <div className="editor-warning">
-          A confirmação de autorização é responsabilidade da ONG. Não publique
-          fotos de pessoas sem autorização apropriada. Faça backup de{" "}
-          <code>backend/uploads/</code> e do banco.
+          Antes de publicar, confirme que a ONG possui autorização de uso de
+          imagem das pessoas identificáveis que aparecem na fotografia.
+          Mantenha backups das fotos e do banco de dados.
         </div>
+
         {error && (
           <p role="alert" className="editor-error">
             {error}
           </p>
         )}
+
         {message && (
           <p role="status" className="editor-success">
             {message}
           </p>
         )}
+
         <h2>
           <ImagePlus size={20} /> Adicionar foto
         </h2>
+
         <div className="editor-grid">{form(draft)}</div>
+
         <h2>Fotos cadastradas ({total})</h2>
+
         <nav aria-label="Paginação de fotografias" className="crm-pagination">
           <span>
             Página {page} de {pages}
           </span>
+
           <button
             type="button"
             disabled={page <= 1}
@@ -328,6 +367,7 @@ export default function AdminPhotosPage() {
           >
             Anterior
           </button>
+
           <button
             type="button"
             disabled={page >= pages}
@@ -336,6 +376,7 @@ export default function AdminPhotosPage() {
             Próxima
           </button>
         </nav>
+
         {photos.length ? (
           <div className="editor-grid">{photos.map(form)}</div>
         ) : (

@@ -111,14 +111,59 @@ export const Donor = sequelize.define('donor', {
   anonymized_at: { type: DataTypes.DATE, allowNull: true }
 }, { tableName: 'donors', timestamps: true, underscored: true });
 
+
 export const Donation = sequelize.define('donation', {
-  id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-  donor_id: { type: DataTypes.INTEGER, allowNull: true },
-  amount_cents: { type: DataTypes.INTEGER, allowNull: false },
-  status: { type: DataTypes.STRING(30), allowNull: false },
-  mode: { type: DataTypes.STRING(10), allowNull: false },
-  paid_at: { type: DataTypes.DATE, allowNull: true }
-}, { tableName: 'donations', timestamps: true, underscored: true });
+  id: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true
+  },
+  donor_id: {
+    type: DataTypes.INTEGER,
+    allowNull: true
+  },
+  amount_cents: {
+    type: DataTypes.INTEGER,
+    allowNull: false
+  },
+  status: {
+    type: DataTypes.STRING(30),
+    allowNull: false,
+    defaultValue: 'pendente'
+  },
+  mode: {
+    type: DataTypes.STRING(10),
+    allowNull: false,
+    defaultValue: 'demo'
+  },
+  provider: {
+    type: DataTypes.STRING(60),
+    allowNull: true
+  },
+  provider_charge_id: {
+    type: DataTypes.STRING(190),
+    allowNull: true,
+    unique: true
+  },
+  public_token: {
+    type: DataTypes.STRING(100),
+    allowNull: false,
+    unique: true
+  },
+  expires_at: {
+    type: DataTypes.DATE,
+    allowNull: true
+  },
+  paid_at: {
+    type: DataTypes.DATE,
+    allowNull: true
+  }
+}, {
+  tableName: 'donations',
+  timestamps: true,
+  underscored: true
+});
+
 
 export const Volunteer = sequelize.define('volunteer', {
   id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
@@ -235,3 +280,65 @@ export const CrmActivityLog = sequelize.define('crm_activity_log', {
   module:{type:DataTypes.STRING(50),allowNull:false},record_id:{type:DataTypes.INTEGER,allowNull:false},
   event:{type:DataTypes.STRING(50),allowNull:false},happened_at:{type:DataTypes.DATE,allowNull:false}
 }, {tableName:'crm_activity_logs',timestamps:false});
+
+
+// Modelo dos banners exibidos no site.
+export const Banner = sequelize.define('banner', {
+  id: {
+    type: DataTypes.INTEGER,
+    autoIncrement: true,
+    primaryKey: true
+  },
+  title: {
+    type: DataTypes.STRING(120),
+    allowNull: false
+  },
+  description: {
+    type: DataTypes.STRING(300),
+    allowNull: false
+  },
+  button_text: {
+    type: DataTypes.STRING(40),
+    allowNull: true
+  },
+  target_url: {
+    type: DataTypes.STRING(2048),
+    allowNull: true
+  },
+  filename: {
+    type: DataTypes.STRING(100),
+    allowNull: false,
+    unique: true
+  },
+  mime_type: {
+    type: DataTypes.STRING(20),
+    allowNull: false
+  },
+  active: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: false
+  },
+  starts_at: {
+    type: DataTypes.DATE,
+    allowNull: true
+  },
+  ends_at: {
+    type: DataTypes.DATE,
+    allowNull: true
+  },
+  sort_order: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    defaultValue: 0
+  },
+  created_by: {
+    type: DataTypes.INTEGER,
+    allowNull: true
+  }
+}, {
+  tableName: 'banners',
+  timestamps: true,
+  underscored: true
+});
+

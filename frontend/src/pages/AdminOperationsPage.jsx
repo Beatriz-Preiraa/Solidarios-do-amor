@@ -624,7 +624,7 @@ export default function AdminOperationsPage({ section = "voluntarios" }) {
                     }
                   />
                 </div>
-                <button type="submit">Registrar como pendente</button>
+                <button type="submit">Registrar</button>
               </form>
               <h2>Lançamentos</h2>
               {!items.length ? (

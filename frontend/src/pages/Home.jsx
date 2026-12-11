@@ -14,9 +14,30 @@ import {
 import { photos, instagramUrl, projetos } from "../data/siteContent.js";
 import { institutionalPhotosApproved } from "../data/publicMedia.js";
 import { useGallery } from "../data/galleryStore.js";
+import { useEffect, useState } from "react";
+import { api, assetUrl } from "../services/api.js";
 
 export default function Home() {
   const galeria = useGallery();
+
+  const [banners, setBanners] = useState([]);
+
+  useEffect(() => {
+    let active = true;
+
+    api("/banners")
+      .then((result) => {
+        if (active) setBanners(result.banners || []);
+      })
+      .catch(() => {
+        if (active) setBanners([]);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <main id="conteudo">
       <section className="hero" aria-labelledby="hero-title">
@@ -80,6 +101,97 @@ export default function Home() {
           Identidade visual da Solidários do Amor
         </div>
       </section>
+      {banners.length > 0 && (
+  <section
+    aria-label="Divulgações e campanhas"
+    style={{
+      padding: "32px 20px",
+      background: "#faf7f1",
+    }}
+  >
+    <div
+      className="page-container"
+      style={{
+        display: "grid",
+        gap: "24px",
+      }}
+    >
+      {banners.map((banner) => (
+        <article
+          key={banner.id}
+          style={{
+            position: "relative",
+            minHeight: "280px",
+            borderRadius: "18px",
+            overflow: "hidden",
+            display: "flex",
+            alignItems: "center",
+            background: "#573d32",
+            color: "#fff",
+          }}
+        >
+          <img
+            src={assetUrl(banner.image)}
+            alt=""
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+            }}
+          />
+
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(90deg, rgba(35,24,20,.88), rgba(35,24,20,.25))",
+            }}
+          />
+
+          <div
+            style={{
+              position: "relative",
+              zIndex: 1,
+              padding: "36px",
+              maxWidth: "650px",
+            }}
+          >
+            <span style={{ fontSize: "13px", fontWeight: 700 }}>
+              SOLIDÁRIOS DO AMOR
+            </span>
+
+            <h2 style={{ fontSize: "clamp(26px, 4vw, 42px)", margin: "12px 0" }}>
+              {banner.title}
+            </h2>
+
+            <p style={{ fontSize: "17px", lineHeight: 1.6 }}>
+              {banner.description}
+            </p>
+
+            {banner.button_text && banner.target_url && (
+              <a
+                href={banner.target_url}
+                target={banner.target_url.startsWith("https://") ? "_blank" : undefined}
+                rel={banner.target_url.startsWith("https://") ? "noopener noreferrer" : undefined}
+                className="button button-primary"
+                style={{
+                  display: "inline-flex",
+                  marginTop: "18px",
+                  textDecoration: "none",
+                }}
+              >
+                {banner.button_text}
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
       <div className="hero-value-strip">
         <div className="page-container hero-value-inner">
           <span>

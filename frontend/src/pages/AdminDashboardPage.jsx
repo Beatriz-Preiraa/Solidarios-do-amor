@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { LogOut, ShieldCheck, Images, Ticket } from "lucide-react";
+import { LogOut, ShieldCheck, Images, Ticket, Megaphone } from "lucide-react";
 import { api } from "../services/api.js";
 import AdminWhatsAppShortcut from "../components/AdminWhatsAppShortcut.jsx";
 
@@ -160,6 +160,9 @@ export default function AdminDashboardPage() {
                 <>
                   <Link className="button button-primary" to="/admin/rifa">
                     <Ticket size={18} /> Configurar rifa
+                  </Link>
+                  <Link className="button button-primary" to="/admin/banners">
+                    <Megaphone size={18} /> Gerenciar banners
                   </Link>
                 </>
               )}

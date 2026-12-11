@@ -26,6 +26,7 @@ import AdminWorkspacePage from "./pages/AdminWorkspacePage.jsx";
 import DonationChoicePage from "./pages/DonationChoicePage.jsx";
 import AdminOperationsPage from "./pages/AdminOperationsPage.jsx";
 import VolunteerSignupPage from "./pages/VolunteerSignupPage";
+import AdminBannersPage from "./pages/AdminBannersPage.jsx";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -139,6 +140,7 @@ export default function App() {
         />
 
         <Route path="*" element={<NotFound />} />
+        <Route path="/admin/banners" element={<AdminBannersPage />} />
       </Routes>
 
       <Footer />

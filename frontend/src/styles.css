@@ -3590,26 +3590,22 @@ a:focus-visible {
 }
 
 
+
 /* BOTÃO FLUTUANTE DO WHATSAPP */
 .whatsapp-flutuante {
   position: fixed;
   right: 28px;
   bottom: 28px;
   z-index: 9999;
-
   width: 60px;
   height: 60px;
   border-radius: 50%;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background-color: #25d366;
   color: #ffffff;
-
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
-
   text-decoration: none;
   transition:
     transform 0.2s ease,
@@ -3645,3 +3641,31 @@ a:focus-visible {
     transition: none;
   }
 }
+
+/* Botão principal dos formulários do CRM */
+.crm-editor > button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.4rem;
+  min-height: 46px;
+  border: 1px solid #126b50;
+  border-radius: 9px;
+  background: #087f68;
+  color: #fff;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.crm-editor > button[type="submit"]:hover {
+  background: #066653;
+}
+
+.crm-editor > button[type="submit"]:focus-visible {
+  outline: 3px solid #9bd4b6;
+  outline-offset: 3px;
+}
+
