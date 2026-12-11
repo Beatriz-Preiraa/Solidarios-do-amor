@@ -3588,3 +3588,60 @@ button:focus-visible,
 a:focus-visible {
   outline-color: var(--verde-agua);
 }
+
+
+/* BOTÃO FLUTUANTE DO WHATSAPP */
+.whatsapp-flutuante {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 9999;
+
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #25d366;
+  color: #ffffff;
+
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.whatsapp-flutuante:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.whatsapp-flutuante:focus-visible {
+  outline: 3px solid var(--verde-escuro);
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .whatsapp-flutuante {
+    width: 54px;
+    height: 54px;
+    right: 18px;
+    bottom: 18px;
+  }
+
+  .whatsapp-flutuante svg {
+    width: 27px;
+    height: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-flutuante {
+    transition: none;
+  }
+}

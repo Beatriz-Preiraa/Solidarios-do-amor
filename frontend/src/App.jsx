@@ -1,8 +1,11 @@
+
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header.jsx";
 import RouteMetadata from "./components/RouteMetadata.jsx";
 import Footer from "./components/Footer.jsx";
+import WhatsAppButton from "./components/WhatsAppButton.jsx";
+
 import Home from "./pages/Home.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
 import ProjectsPage from "./pages/ProjectsPage.jsx";
@@ -26,19 +29,24 @@ import VolunteerSignupPage from "./pages/VolunteerSignupPage";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
+
   useEffect(() => {
     window.scrollTo(0, 0);
+
     // Com navegação SPA, o foco vai ao conteúdo recém-carregado.
     // Evita que leitores de tela permaneçam no menu da página anterior.
     const frame = window.requestAnimationFrame(() => {
       const main = document.getElementById("conteudo");
+
       if (main) {
         main.setAttribute("tabindex", "-1");
         main.focus({ preventScroll: true });
       }
     });
+
     return () => window.cancelAnimationFrame(frame);
   }, [pathname]);
+
   return null;
 }
 
@@ -47,10 +55,13 @@ export default function App() {
     <>
       <ScrollToTop />
       <RouteMetadata />
+
       <a href="#conteudo" className="skip-link">
         Pular para o conteúdo
       </a>
+
       <Header />
+
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/sobre" element={<AboutPage />} />
@@ -58,6 +69,7 @@ export default function App() {
         <Route path="/rifa-online" element={<RafflePage />} />
         <Route path="/informacoes" element={<OngInfoPage />} />
         <Route path="/fotos" element={<PhotosPage />} />
+
         <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route
           path="/admin/esqueci-senha"
@@ -70,6 +82,7 @@ export default function App() {
         <Route path="/admin" element={<AdminDashboardPage />} />
         <Route path="/admin/fotos" element={<AdminPhotosPage />} />
         <Route path="/admin/rifa" element={<AdminRafflePage />} />
+
         <Route
           path="/admin/crm"
           element={<AdminWorkspacePage section="overview" />}
@@ -94,6 +107,7 @@ export default function App() {
           path="/admin/usuarios"
           element={<AdminWorkspacePage section="users" />}
         />
+
         <Route
           path="/admin/operacoes/voluntarios"
           element={<AdminOperationsPage section="voluntarios" />}
@@ -110,9 +124,11 @@ export default function App() {
           path="/admin/operacoes/relatorios"
           element={<AdminOperationsPage section="relatorios" />}
         />
+
         <Route path="/voluntariado" element={<VolunteerSignupPage />} />
         <Route path="/contato" element={<ContactPage />} />
         <Route path="/doar" element={<DonationChoicePage />} />
+
         <Route
           path="/politica-de-privacidade"
           element={<InformationPage page="privacidade" />}
@@ -121,9 +137,12 @@ export default function App() {
           path="/termos-de-uso"
           element={<InformationPage page="termos" />}
         />
+
         <Route path="*" element={<NotFound />} />
       </Routes>
+
       <Footer />
+      <WhatsAppButton />
     </>
   );
 }
