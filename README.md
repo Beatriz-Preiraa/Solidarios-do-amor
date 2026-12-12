@@ -19,7 +19,7 @@ Sistema web para divulgação das ações da ONG Solidários do Amor e gestão d
 - JavaScript
 - Sequelize
 - PostgreSQL
-- Supabase
+- Supabasee
 
 ## Estrutura
 
