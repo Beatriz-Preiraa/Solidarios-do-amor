@@ -3,6 +3,8 @@ import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import authRoutes from './routes/auth.js';
 import passwordResetRoutes from './routes/passwordReset.js';
@@ -21,12 +23,16 @@ import { readConfig } from './config/env.js';
 const config = readConfig();
 const app = express();
 
+const publicDir = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../public'
+);
+
 app.disable('x-powered-by');
 app.use(helmet());
 app.use(cors({ origin: config.origin, credentials: true }));
 
-// Webhook PagBank: precisa receber o corpo original para validar a assinatura.
-// Esta rota deve ficar antes do bloqueio de origem e do express.json().
+// Webhook PagBank: recebe o corpo original para validar a assinatura.
 app.use('/api/v1', pagbankWebhookRoutes);
 
 // Bloqueia solicitações de alteração vindas de outras origens.
@@ -56,7 +62,10 @@ app.use(cookieParser());
 app.use('/api/v1', donationsRoutes);
 
 app.get('/api/v1/health', (req, res) => {
-  res.json({ status: 'ok', message: 'API Solidários do Amor' });
+  res.json({
+    status: 'ok',
+    message: 'API Solidários do Amor'
+  });
 });
 
 app.use('/api/v1/auth', authRoutes);
@@ -70,10 +79,20 @@ app.use('/api/v1', adminCrmRoutes);
 app.use('/api/v1', operationsRoutes);
 app.use('/api/v1', integratedCrmRoutes);
 
-app.use((req, res) => {
+// Rotas inexistentes da API retornam 404 em JSON.
+app.use('/api/v1', (req, res) => {
   res.status(404).json({ error: 'Rota não encontrada.' });
 });
 
+// Entrega os arquivos compilados do React.
+app.use(express.static(publicDir));
+
+// Permite navegação direta e atualização das páginas React.
+app.get('*', (req, res) => {
+  res.sendFile(path.join(publicDir, 'index.html'));
+});
+
+// Tratamento centralizado de erros.
 app.use((err, req, res, next) => {
   if (!config.production) {
     console.error('Erro interno na API:', err.name);
@@ -86,7 +105,9 @@ app.use((err, req, res, next) => {
   }
 
   if (err instanceof SyntaxError && 'body' in err) {
-    return res.status(400).json({ error: 'JSON inválido.' });
+    return res.status(400).json({
+      error: 'JSON inválido.'
+    });
   }
 
   res.status(500).json({

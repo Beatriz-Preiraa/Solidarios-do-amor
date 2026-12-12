@@ -1,0 +1,4 @@
+# Publicação e indexação ainda não homologadas pela ONG.
+# Trocar APENAS depois de configurar domínio, política e autorizações.
+User-agent: *
+Disallow: /
